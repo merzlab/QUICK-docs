@@ -33,8 +33,11 @@ Recommended CUDA versions
         • Hopper or older GPUs: CUDA <= v12.4.1 due to known performance regressions
         • Blackwell GPU: CUDA >= v13.0.0
 
+CUDA 12.8.1 has been observed to produce illegal memory accesses in QUICK gradient calculations
+on NVIDIA Blackwell GPUs. CUDA 13.0.0 and newer versions are recommended.
+
 |QUICK_VERSION| CUDA version has been tested on the following NVIDIA GPUs:
-H200, H100, A100, RTX3080TI, RTX2080TI, RTX8000, RTX6000, RTX2080, T4, V100,
+H200, H100, A100, RTX5080, RTX3080TI, RTX2080TI, RTX8000, RTX6000, RTX2080, T4, V100,
 Titan V, P100, M40, GTX1080, K80, and K40.
 
 |QUICK_VERSION| HIP version has been tested on the following AMD GPUs: MI100,
