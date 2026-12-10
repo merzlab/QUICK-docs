@@ -24,17 +24,21 @@ tools (see details for
 and `MPI <https://github.com/merzlab/QUICK/blob/master/.github/workflows/build_test_mpi.yml>`_
 CPU tests, respectively).
 
-**NOTE:** QUICK GPU builds require CUDA >= v7.x or ROCm <= v5.4.2, >= v6.2.1
-for CUDA and HIP versions, respectively. Please consult the Release Notes for
-the respective GPU SDKs on supported GPU devices and compatible software
-dependencies (compilers, etc.).
+**NOTE:** QUICK GPU builds require a supported CUDA or ROCm/HIP toolit version. The supported CUDA versions are:
 
-Recommended CUDA versions
-        • Hopper or older GPUs: CUDA <= v12.4.1 due to known performance regressions
-        • Blackwell GPU: CUDA >= v13.0.0
+        • CUDA >= 8.0 and <= 12.4.1, recommended for Hopper and older GPUs.
+        • CUDA >= 13.0 and < 13.3, recommended for Blackwell GPUs.
 
-CUDA 12.8.1 has been observed to produce illegal memory accesses in QUICK gradient calculations
-on NVIDIA Blackwell GPUs. CUDA 13.0.0 and newer versions are recommended.
+CUDA versions >= 12.5 and < 13.0 are not supported by QUICK due to
+known performance regressions on Hopper and older GPUs and runtime
+failures observed with CUDA 12.8.1 on Blackwell GPUs.
+
+Unsupported CUDA toolkit versions are rejected during CMake configuration.
+
+For HIP builds, supported ROCm versions are <= 5.4.2 or >= 6.2.1.
+
+Please consult the Release Notes for the respective GPU SDKs on supported GPU devices and compatible software dependencies (compilers, etc.).
+
 
 |QUICK_VERSION| CUDA version has been tested on the following NVIDIA GPUs:
 H200, H100, A100, RTX5080, RTX3080TI, RTX2080TI, RTX8000, RTX6000, RTX2080, T4, V100,
